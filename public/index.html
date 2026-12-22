@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="An animated, colour-preserving ASCII video player." />
+    <title>ChromASCII</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">PIXELS TO CHARACTERS</p>
+        <h1>Chrom<span>ASCII</span></h1>
+        <p class="intro">A colour-preserving ASCII animation, rendered live in your browser.</p>
+      </header>
+      <section class="player" aria-label="ASCII video player">
+        <div class="canvas-wrap">
+          <canvas id="ascii-canvas" aria-label="Colour ASCII animation"></canvas>
+          <p class="loading" id="status" aria-live="polite">Loading animation…</p>
+        </div>
+        <div class="controls">
+          <button id="play-toggle" type="button" disabled>Play</button>
+          <label class="toggle" for="colour-toggle"><input id="colour-toggle" type="checkbox" checked /><span>Colour mode</span></label>
+          <label class="detail" for="detail"><span>Detail</span><input id="detail" type="range" min="60" max="160" value="110" /></label>
+        </div>
+      </section>
+      <p class="hint">Press space to play or pause.</p>
+    </main>
+    <video id="source-video" src="/assets/eye.mp4" muted loop playsinline preload="auto"></video>
+    <script src="app.js" defer></script>
+  </body>
+</html>
