@@ -22,6 +22,11 @@ canvas {
   height: 100%;
 }
 
+video,
+audio {
+  display: none;
+}
+
 .loading,
 #play-button {
   position: absolute;

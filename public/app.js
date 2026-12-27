@@ -1,4 +1,5 @@
 const video = document.querySelector('#source-video');
+const soundtrack = document.querySelector('#soundtrack');
 const canvas = document.querySelector('#ascii-canvas');
 const ctx = canvas.getContext('2d');
 const sampleCanvas = document.createElement('canvas');
@@ -53,7 +54,7 @@ function render() {
       const brightness = (red * .299 + green * .587 + blue * .114) / 255;
       const character = characters[Math.min(characters.length - 1, Math.floor(brightness * characters.length))];
       if (character === ' ') continue;
-      ctx.fillStyle = `rgb(${red}, ${green}, ${blue})`;
+      ctx.fillStyle = '#f5f5f5';
       ctx.fillText(character, x * metrics.cellWidth, y * metrics.cellHeight);
     }
   }
@@ -77,8 +78,17 @@ video.addEventListener('error', () => {
 });
 
 playButton.addEventListener('click', async () => {
-  await video.play();
-  playButton.hidden = true;
+  playButton.disabled = true;
+  try {
+    video.currentTime = 0;
+    soundtrack.currentTime = 0;
+    await Promise.all([video.play(), soundtrack.play()]);
+    playButton.hidden = true;
+  } catch (error) {
+    status.hidden = false;
+    status.textContent = 'Unable to start playback. Tap Play again.';
+    playButton.disabled = false;
+  }
 });
 
 window.addEventListener('resize', () => {

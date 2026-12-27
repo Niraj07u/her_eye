@@ -3,17 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="An animated, colour-preserving ASCII video player." />
+    <meta name="description" content="A black-and-white ASCII video animation." />
     <title>ChromASCII</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <main class="player" aria-label="ASCII video player">
-      <canvas id="ascii-canvas" aria-label="Colour ASCII animation"></canvas>
+      <canvas id="ascii-canvas" aria-label="Black-and-white ASCII animation"></canvas>
       <p class="loading" id="status" aria-live="polite">Loading animation…</p>
       <button id="play-button" type="button" disabled hidden>Play</button>
     </main>
-    <video id="source-video" src="/assets/eye.mp4" muted loop playsinline preload="auto"></video>
+    <video id="source-video" src="/assets/eye.mp4" muted loop playsinline preload="auto" hidden></video>
+    <audio id="soundtrack" src="/assets/Maine%20Khud%20Ko%20Ragini%20MMS%202%20Song%20With%20Lyrics%20Sunny%20Leone%20Mustafa%20Zahid.mp3" loop preload="auto" hidden></audio>
     <script src="app.js" defer></script>
   </body>
 </html>
